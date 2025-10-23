@@ -123,17 +123,8 @@ class ArrayTrace(Trace):
     trace: np.ndarray
 
     def __post_init__(self):
-        nx = self.image.shape[1]
-        nt = len(self.trace)
-        if nt != nx:
-            if nt > nx:
-                # truncate trace to fit image
-                self.trace = self.trace[0:nx]
-            else:
-                # assume trace starts at beginning of image and pad out trace to fit.
-                # padding will be the last value of the trace, but will be masked out.
-                padding = np.ma.MaskedArray(np.ones(nx - nt) * self.trace[-1], mask=True)
-                self.trace = np.ma.hstack([self.trace, padding])
+        """TODO: Implement this function"""
+        self.trace = np.ones_like(self.image[0]) * self.trace_pos
         self._bound_trace()
 
 
