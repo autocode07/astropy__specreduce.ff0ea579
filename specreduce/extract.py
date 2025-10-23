@@ -21,23 +21,25 @@ def _get_boxcar_weights(center, hwidth, npix):
     Compute weights given an aperture center, half width,
     and number of pixels
     """
-    weights = np.zeros((npix))
-
-    # pixels with full weight
-    fullpixels = [max(0, int(center - hwidth + 1)),
-                  min(int(center + hwidth), npix)]
-    weights[fullpixels[0]:fullpixels[1]] = 1.0
-
-    # pixels at the edges of the boxcar with partial weight
-    if fullpixels[0] > 0:
-        w = hwidth - (center - fullpixels[0] + 0.5)
-        if w >= 0:
-            weights[fullpixels[0] - 1] = w
-        else:
-            weights[fullpixels[0]] = 1. + w
-    if fullpixels[1] < npix:
-        weights[fullpixels[1]] = hwidth - (fullpixels[1] - center - 0.5)
-
+    weights = np.zeros(npix)
+    
+    # Define aperture boundaries
+    ap_min = center - hwidth
+    ap_max = center + hwidth
+    
+    for i in range(npix):
+        # Pixel boundaries (pixels are centered at integer values)
+        pix_min = i - 0.5
+        pix_max = i + 0.5
+        
+        # Calculate overlap between pixel and aperture
+        overlap_min = max(pix_min, ap_min)
+        overlap_max = min(pix_max, ap_max)
+        
+        if overlap_max > overlap_min:
+            # Fraction of pixel that overlaps with aperture
+            weights[i] = overlap_max - overlap_min
+    
     return weights
 
 
