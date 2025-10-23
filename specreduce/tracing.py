@@ -94,7 +94,8 @@ class FlatTrace(Trace):
     trace_pos: float
 
     def __post_init__(self):
-        self.set_position(self.trace_pos)
+        """TODO: Implement this function"""
+        pass
 
     def set_position(self, trace_pos):
         """
